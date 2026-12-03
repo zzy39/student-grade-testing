@@ -1,3 +1,4 @@
+import logging
 """Persist gradebooks as JSON; import/export grades as a CSV table."""
 import csv
 import json
@@ -36,6 +37,8 @@ def export_csv(book: Gradebook, filepath):
             writer.writerow([s.student_id, s.name, *[str(s.grades.get(a, "")) for a in assessment_names]])
 
 
+logger = logging.getLogger(__name__)
+
 def import_csv(filepath, assessment_weights: dict) -> Gradebook:
     """CSV header: student_id,name,<assessment names>; weights provided separately."""
     book = Gradebook()
@@ -46,11 +49,15 @@ def import_csv(filepath, assessment_weights: dict) -> Gradebook:
         expected = {"student_id", "name", *assessment_weights}
         if reader.fieldnames is None or set(reader.fieldnames) != expected:
             raise GradebookError("CSV header does not match assessments")
-        for row in reader:
+        for line_number, row in enumerate(reader, start=2):
             if None in row or any(
                 row.get(field) is None
                 for field in ("student_id", "name")
             ):
+                logger.warning(
+                    "CSV import rejected at line %d: missing required fields",
+                    line_number,
+                )
                 raise GradebookError("Malformed CSV row: missing required fields")
 
             book.add_student(row["student_id"], row["name"])
