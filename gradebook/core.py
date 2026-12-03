@@ -66,6 +66,8 @@ class Gradebook:
 
     def rename_student(self, student_id: str, name: str) -> None:
         student = self._student(student_id)
+        if not isinstance(name, str):
+            raise GradebookError("Student name must be a string")
         if not name.strip():
             raise GradebookError("Student name cannot be blank")
         student.name = name.strip()
