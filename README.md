@@ -1,50 +1,198 @@
-# Student Grade Management System
+Student Grade Management System
 
-An educational Python project designed as a **system under test** for a Software Testing portfolio. It is not an official University of Edinburgh project, and the example letter grades are **not** the university's marking scheme.
+Software Testing Portfolio — Final Submission 2026/27
 
-## Setup (Python 3.10+)
+Course: Software Testing (INFR10057)
+University: University of Edinburgh
+Final Branch: testing-review-2026
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate             # Windows: .venv\\Scripts\\activate
-python -m pip install -e . -r requirements-dev.txt
-```
+1. Project Overview
 
-## Try the software
+This repository contains a Python-based Student Grade Management System and the supporting evidence for the Software Testing coursework.
 
-```bash
-python -m gradebook.cli data/sample_grades.csv --out exported.csv
-```
+The application manages student records, assessment weights and grades. Its main functions include:
 
-## Run example tests
+Student registration, updating and removal
 
-```bash
-python -m pytest -v
-python -m pytest --cov=gradebook --cov-branch --cov-report=term-missing --cov-report=html
-```
+Assessment configuration and score validation
 
-The HTML coverage results appear in `htmlcov/index.html`. Coverage is not proof of correctness; analyse missed branches and test effectiveness.
+Weighted grade and class average calculations
 
-## Functional requirements (starter version)
+Letter grade classification
 
-- **FR1** Create students with nonblank unique IDs and nonblank names.
-- **FR2** Define named assessments with weights in `(0,1]`, not exceeding 1 in total.
-- **FR3** Record grades in `[0,100]` and reject invalid input.
-- **FR4** Calculate weighted totals when assessment weights sum to exactly 1.
-- **FR5** For missing student grades, support explicit zero and error policies.
-- **FR6** Compute the class average of weighted totals.
-- **FR7** Import/export CSV and save/load JSON data.
-- **FR8** Provide a minimal CLI for a sample CSV.
+CSV import and export
 
-## Important design decisions
+JSON data persistence
 
-- Decimal is used for marks and weights to avoid avoidable floating-point rounding.
-- The `missing='zero'` policy **does not mean** a blank mark is literally awarded zero by a university; it is a configurable exercise assumption.
-- The A/B/C/D/F categories are for demonstration only.
-- All student records are local and fictional. Do not put real student personal data in the project.
+The implementation is organised into three modules:
 
-## Portfolio use
+Module
 
-You should run your own tests, document failures accurately, make and justify your own testing decisions, and comply with the course's rules on AI use and attribution. The starter tests are deliberately incomplete and the system is intended to have **testable risk areas**; do not assume it has been fully validated.
+Responsibility
 
-See `docs/portfolio-roadmap.md`, `docs/test-case-template.md`, and `docs/test-ideas.md`.
+gradebook/core.py
+
+Grade calculations, student records and input validation
+
+gradebook/storage.py
+
+CSV and JSON data processing
+
+gradebook/cli.py
+
+Command-line interface
+
+2. Final Testing Results
+
+The final automated test suite was executed locally and through GitHub Actions.
+
+Metric
+
+Verified Result
+
+Automated tests
+
+55
+
+Passed
+
+55
+
+Failed
+
+0
+
+Overall combined coverage
+
+99%
+
+Core module coverage
+
+100%
+
+Storage module coverage
+
+100%
+
+CLI module coverage
+
+91%
+
+CI platform
+
+GitHub Actions
+
+CI execution
+
+Successful
+
+Verified CI Run:
+https://github.com/zzy39/student-grade-testing/actions/runs/47250162782
+
+Coverage was measured using pytest-cov with branch coverage enabled. High coverage provides useful evidence of test execution but does not guarantee the absence of defects.
+
+3. Supporting Evidence for Learning Outcomes
+
+LO1 — Requirements Analysis and Testing Strategy
+
+Requirements, testing strategies and traceability:
+
+docs/requirements/requirements.md
+
+docs/requirements/traceability.md
+
+docs/requirements/test-strategy.md
+
+LO2 — Test Planning and Instrumentation
+
+Test planning, risk assessment and instrumentation:
+
+docs/testing/test-plan.md
+
+docs/testing/risk-register.md
+
+docs/testing/instrumentation-evaluation.md
+
+LO3 — Testing Techniques and Results
+
+Automated test implementation, execution results and adequacy evaluation:
+
+tests/
+
+docs/testing/test-results-summary.md
+
+docs/testing/coverage-gap-analysis.md
+
+LO4 — Evaluation of Testing Limitations
+
+Coverage analysis, benchmarking and performance evaluation:
+
+benchmarks/benchmark_gradebook.py
+
+benchmarks/results.csv
+
+docs/testing/performance-evaluation.md
+
+docs/testing/coverage-gap-analysis.md
+
+LO5 — Code Review and Automated Testing
+
+Code inspection, defect correction and continuous integration:
+
+docs/reviews/code-review-checklist.md
+
+docs/reviews/code-review-report.md
+
+docs/reviews/ci-evaluation.md
+
+.github/workflows/tests.yml
+
+.gitlab-ci.yml
+
+The code review identified and corrected input-validation defects, including:
+
+D-04: Invalid assessment name types produced an unexpected AttributeError.
+
+D-05: Missing JSON fields produced an unexpected KeyError.
+
+Both defects were reproduced through negative tests and verified after correction.
+
+GitHub Actions successfully executed the final 55-test suite. A GitLab CI configuration is included, but successful execution on the university GitLab instance has not been verified.
+
+4. Running the Tests
+
+Install the development dependencies:
+
+python -m pip install -r requirements-dev.txt
+
+Execute the automated tests with statement and branch coverage:
+
+python -m pytest --cov=gradebook --cov-branch --cov-report=term-missing
+
+Run the performance benchmark:
+
+PYTHONPATH=. python benchmarks/benchmark_gradebook.py
+
+5. Evaluation and Limitations
+
+The testing process combines unit, integration, boundary-value, equivalence-partitioning, negative and regression testing.
+
+Remaining limitations include:
+
+Limited testing across Python versions and operating systems
+
+Incomplete independent review of the implementation
+
+Potential privacy considerations when displaying student information
+
+Opportunities for stronger nested JSON validation
+
+Limited performance workload diversity
+
+Further improvements could include property-based testing, mutation testing, expanded CI configurations and independent code review.
+
+6. Final Submission
+
+The authoritative coursework branch is testing-review-2026.
+
+This branch contains the final implementation, automated tests, supporting documents, code review findings and performance evidence.
