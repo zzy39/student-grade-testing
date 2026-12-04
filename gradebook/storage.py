@@ -18,6 +18,13 @@ def save_json(book: Gradebook, filepath):
 
 def load_json(filepath) -> Gradebook:
     data = json.loads(Path(filepath).read_text(encoding="utf-8"))
+    if (
+        not isinstance(data, dict)
+        or not isinstance(data.get("assessments"), list)
+        or not isinstance(data.get("students"), list)
+    ):
+        raise GradebookError("Invalid JSON gradebook structure")
+
     book = Gradebook()
     for assessment in data["assessments"]:
         book.add_assessment(assessment["name"], assessment["weight"])
