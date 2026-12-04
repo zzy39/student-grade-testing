@@ -1,0 +1,27 @@
+
+stages:
+  - test
+
+python-tests:
+  stage: test
+  image: python:3.11-slim
+
+  before_script:
+    - python -m pip install --upgrade pip
+    - python -m pip install -e . -r requirements-dev.txt
+
+  script:
+    - python -m pytest -v --cov=gradebook --cov-branch --cov-report=term-missing --cov-report=xml:coverage.xml --junitxml=test-results.xml
+
+  artifacts:
+    when: always
+    paths:
+      - coverage.xml
+      - test-results.xml
+    reports:
+      junit: test-results.xml
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage.xml
+    expire_in: 30 days
+
