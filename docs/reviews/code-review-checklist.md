@@ -51,13 +51,36 @@ For each selected function:
 6. Propose and verify corrective actions.
 7. Record unresolved risks.
 
+
 ## 5. Review Findings
 
-To be completed after inspection.
-
-| Finding ID | File/Line | Criterion | Finding | Severity | Status |
+| ID | Location | Criterion | Finding | Severity | Status |
 |---|---|---|---|---|---|
-| Pending | Pending | Pending | Pending | Pending | Not reviewed |
+| RF-01 | core.py:80 (before fix) | CR-01, CR-02 | Assessment name lacked type validation | Medium | Fixed and verified |
+
+### RF-01 — Assessment Name Validation
+
+During code inspection, add_assessment() was found to call
+name.strip() without checking the input type.
+
+Three parameterised tests were executed using:
+- None
+- 123
+- True
+
+All three initially failed with AttributeError rather
+than the expected GradebookError.
+
+After adding input type validation:
+- All three regression tests passed.
+- Full regression suite: 54 passed, 0 failed.
+- Overall code coverage: 99%.
+- core.py coverage: 100%.
+
+### Residual Risks
+
+The review of storage.py and cli.py is still pending.
+High code coverage does not guarantee defect-free software.
 
 ## 6. Review Limitations
 

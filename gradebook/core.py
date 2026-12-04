@@ -77,6 +77,8 @@ class Gradebook:
         del self.students[student_id]
 
     def add_assessment(self, name: str, weight) -> None:
+        if not isinstance(name, str):
+            raise GradebookError("Assessment name must be a string")
         assessment = Assessment(name.strip(), weight)
         if assessment.name in self.assessments:
             raise GradebookError("Duplicate assessment name")
